@@ -1,0 +1,121 @@
+semilla,base,metodo,exito,cobertura
+0,BD1 aleatoria,BC,0.0,1.0
+0,BD1 aleatoria,Q-Learning ingenuo,0.243,1.0
+0,BD1 aleatoria,Q-Learning restringido,0.243,1.0
+0,BD1 aleatoria,Q-Learning pesimista,0.148,1.0
+0,BD2 buena + ruido,BC,0.742,1.0
+0,BD2 buena + ruido,Q-Learning ingenuo,0.723,1.0
+0,BD2 buena + ruido,Q-Learning restringido,0.723,1.0
+0,BD2 buena + ruido,Q-Learning pesimista,0.723,1.0
+0,BD3 experta,BC,0.742,0.25
+0,BD3 experta,Q-Learning ingenuo,0.0,0.25
+0,BD3 experta,Q-Learning restringido,0.742,0.25
+0,BD3 experta,Q-Learning pesimista,0.742,0.25
+0,Mezcla BD1+BD3,BC,0.742,1.0
+0,Mezcla BD1+BD3,Q-Learning ingenuo,0.244,1.0
+0,Mezcla BD1+BD3,Q-Learning restringido,0.244,1.0
+0,Mezcla BD1+BD3,Q-Learning pesimista,0.677,1.0
+0,BD3 al 10 %,BC,0.742,0.25
+0,BD3 al 10 %,Q-Learning ingenuo,0.0,0.25
+0,BD3 al 10 %,Q-Learning restringido,0.742,0.25
+0,BD3 al 10 %,Q-Learning pesimista,0.708,0.25
+0,BD2 sin éxitos,BC,0.742,1.0
+0,BD2 sin éxitos,Q-Learning ingenuo,0.557,1.0
+0,BD2 sin éxitos,Q-Learning restringido,0.557,1.0
+0,BD2 sin éxitos,Q-Learning pesimista,0.0,1.0
+1,BD1 aleatoria,BC,0.0,0.9545454545454546
+1,BD1 aleatoria,Q-Learning ingenuo,0.0,0.9545454545454546
+1,BD1 aleatoria,Q-Learning restringido,0.311,0.9545454545454546
+1,BD1 aleatoria,Q-Learning pesimista,0.349,0.9545454545454546
+1,BD2 buena + ruido,BC,0.742,1.0
+1,BD2 buena + ruido,Q-Learning ingenuo,0.727,1.0
+1,BD2 buena + ruido,Q-Learning restringido,0.727,1.0
+1,BD2 buena + ruido,Q-Learning pesimista,0.727,1.0
+1,BD3 experta,BC,0.742,0.25
+1,BD3 experta,Q-Learning ingenuo,0.0,0.25
+1,BD3 experta,Q-Learning restringido,0.742,0.25
+1,BD3 experta,Q-Learning pesimista,0.742,0.25
+1,Mezcla BD1+BD3,BC,0.742,0.9772727272727273
+1,Mezcla BD1+BD3,Q-Learning ingenuo,0.0,0.9772727272727273
+1,Mezcla BD1+BD3,Q-Learning restringido,0.615,0.9772727272727273
+1,Mezcla BD1+BD3,Q-Learning pesimista,0.615,0.9772727272727273
+1,BD3 al 10 %,BC,0.742,0.25
+1,BD3 al 10 %,Q-Learning ingenuo,0.0,0.25
+1,BD3 al 10 %,Q-Learning restringido,0.742,0.25
+1,BD3 al 10 %,Q-Learning pesimista,0.708,0.25
+1,BD2 sin éxitos,BC,0.742,1.0
+1,BD2 sin éxitos,Q-Learning ingenuo,0.0,1.0
+1,BD2 sin éxitos,Q-Learning restringido,0.0,1.0
+1,BD2 sin éxitos,Q-Learning pesimista,0.0,1.0
+2,BD1 aleatoria,BC,0.049,1.0
+2,BD1 aleatoria,Q-Learning ingenuo,0.615,1.0
+2,BD1 aleatoria,Q-Learning restringido,0.615,1.0
+2,BD1 aleatoria,Q-Learning pesimista,0.497,1.0
+2,BD2 buena + ruido,BC,0.742,1.0
+2,BD2 buena + ruido,Q-Learning ingenuo,0.24,1.0
+2,BD2 buena + ruido,Q-Learning restringido,0.24,1.0
+2,BD2 buena + ruido,Q-Learning pesimista,0.47,1.0
+2,BD3 experta,BC,0.742,0.25
+2,BD3 experta,Q-Learning ingenuo,0.0,0.25
+2,BD3 experta,Q-Learning restringido,0.742,0.25
+2,BD3 experta,Q-Learning pesimista,0.742,0.25
+2,Mezcla BD1+BD3,BC,0.742,1.0
+2,Mezcla BD1+BD3,Q-Learning ingenuo,0.362,1.0
+2,Mezcla BD1+BD3,Q-Learning restringido,0.362,1.0
+2,Mezcla BD1+BD3,Q-Learning pesimista,0.489,1.0
+2,BD3 al 10 %,BC,0.742,0.25
+2,BD3 al 10 %,Q-Learning ingenuo,0.0,0.25
+2,BD3 al 10 %,Q-Learning restringido,0.742,0.25
+2,BD3 al 10 %,Q-Learning pesimista,0.735,0.25
+2,BD2 sin éxitos,BC,0.742,1.0
+2,BD2 sin éxitos,Q-Learning ingenuo,0.0,1.0
+2,BD2 sin éxitos,Q-Learning restringido,0.0,1.0
+2,BD2 sin éxitos,Q-Learning pesimista,0.0,1.0
+3,BD1 aleatoria,BC,0.0,1.0
+3,BD1 aleatoria,Q-Learning ingenuo,0.615,1.0
+3,BD1 aleatoria,Q-Learning restringido,0.615,1.0
+3,BD1 aleatoria,Q-Learning pesimista,0.615,1.0
+3,BD2 buena + ruido,BC,0.742,1.0
+3,BD2 buena + ruido,Q-Learning ingenuo,0.742,1.0
+3,BD2 buena + ruido,Q-Learning restringido,0.742,1.0
+3,BD2 buena + ruido,Q-Learning pesimista,0.742,1.0
+3,BD3 experta,BC,0.742,0.25
+3,BD3 experta,Q-Learning ingenuo,0.0,0.25
+3,BD3 experta,Q-Learning restringido,0.742,0.25
+3,BD3 experta,Q-Learning pesimista,0.742,0.25
+3,Mezcla BD1+BD3,BC,0.742,1.0
+3,Mezcla BD1+BD3,Q-Learning ingenuo,0.252,1.0
+3,Mezcla BD1+BD3,Q-Learning restringido,0.252,1.0
+3,Mezcla BD1+BD3,Q-Learning pesimista,0.615,1.0
+3,BD3 al 10 %,BC,0.742,0.25
+3,BD3 al 10 %,Q-Learning ingenuo,0.0,0.25
+3,BD3 al 10 %,Q-Learning restringido,0.742,0.25
+3,BD3 al 10 %,Q-Learning pesimista,0.708,0.25
+3,BD2 sin éxitos,BC,0.742,1.0
+3,BD2 sin éxitos,Q-Learning ingenuo,0.0,1.0
+3,BD2 sin éxitos,Q-Learning restringido,0.0,1.0
+3,BD2 sin éxitos,Q-Learning pesimista,0.02,1.0
+4,BD1 aleatoria,BC,0.0,1.0
+4,BD1 aleatoria,Q-Learning ingenuo,0.303,1.0
+4,BD1 aleatoria,Q-Learning restringido,0.303,1.0
+4,BD1 aleatoria,Q-Learning pesimista,0.269,1.0
+4,BD2 buena + ruido,BC,0.742,1.0
+4,BD2 buena + ruido,Q-Learning ingenuo,0.677,1.0
+4,BD2 buena + ruido,Q-Learning restringido,0.677,1.0
+4,BD2 buena + ruido,Q-Learning pesimista,0.677,1.0
+4,BD3 experta,BC,0.742,0.25
+4,BD3 experta,Q-Learning ingenuo,0.0,0.25
+4,BD3 experta,Q-Learning restringido,0.742,0.25
+4,BD3 experta,Q-Learning pesimista,0.742,0.25
+4,Mezcla BD1+BD3,BC,0.742,0.9545454545454546
+4,Mezcla BD1+BD3,Q-Learning ingenuo,0.0,0.9545454545454546
+4,Mezcla BD1+BD3,Q-Learning restringido,0.489,0.9545454545454546
+4,Mezcla BD1+BD3,Q-Learning pesimista,0.489,0.9545454545454546
+4,BD3 al 10 %,BC,0.742,0.25
+4,BD3 al 10 %,Q-Learning ingenuo,0.0,0.25
+4,BD3 al 10 %,Q-Learning restringido,0.742,0.25
+4,BD3 al 10 %,Q-Learning pesimista,0.708,0.25
+4,BD2 sin éxitos,BC,0.742,1.0
+4,BD2 sin éxitos,Q-Learning ingenuo,0.0,1.0
+4,BD2 sin éxitos,Q-Learning restringido,0.0,1.0
+4,BD2 sin éxitos,Q-Learning pesimista,0.0,1.0

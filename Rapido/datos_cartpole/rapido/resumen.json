@@ -1,0 +1,18 @@
+{
+  "retorno_experto": 500.0,
+  "BD1": {
+    "transiciones": 10011,
+    "episodios": 453,
+    "retorno_medio": 22.09933774834437
+  },
+  "BD2": {
+    "transiciones": 10155,
+    "episodios": 50,
+    "retorno_medio": 203.1
+  },
+  "BD3": {
+    "transiciones": 10000,
+    "episodios": 20,
+    "retorno_medio": 500.0
+  }
+}
