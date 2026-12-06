@@ -1,0 +1,20 @@
+GRABACIONES PROPIAS DE LOS ELECTRODOMÉSTICOS
+
+Mientras esta carpeta está vacía, CLAP reconoce los sonidos con frases en inglés
+(«a microwave oven beeping»…). Con frases distingue bien el timbre, la ducha, las voces
+y la tele, pero confunde entre sí los pitidos del microondas, el horno, la lavadora y la alarma.
+Con grabaciones de tus aparatos los reconoce comparándolos con ellas.
+
+Cómo añadirlas
+1. Graba cada sonido con el móvil, cerca del aparato, sin hablar encima:
+   2 o 3 grabaciones por sonido, de 3 a 10 segundos cada una.
+2. Guárdalas aquí con nombres sencillos, por ejemplo:
+   microondas-1.wav, microondas-2.wav, lavadora-1.wav, horno-1.wav,
+   telefonillo-1.wav, alarma-1.wav (el botón de prueba de la alarma), ducha-1.wav
+   Sirven .wav, .mp3, .m4a u .ogg (lo que el navegador sepa abrir).
+3. En avisos.js, añade cada fichero a la lista «muestras» de su sonido:
+   microondas: { …, muestras: ["audios/microondas-1.wav", "audios/microondas-2.wav"], … }
+4. Recarga la página. En la pantalla de carga verás «CLAP (sonidos): N trozos de tus grabaciones».
+
+Si suena el aparato y en «Oigo:» sale «parecido a tu grabación» por debajo del 70 %,
+baja CONFIG.muestras.umbral en avisos.js (por ejemplo, a 0.6).

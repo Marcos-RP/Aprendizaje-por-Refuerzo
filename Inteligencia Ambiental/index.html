@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>La casa escucha por ti · Grupo 1</title>
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- COCO-SSD (persona en la habitación), con TFJS fijado en 4.22.0 -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3"></script>
+    <!-- Transformers.js (CLAP) y MediaPipe (manos) los importa index.js como módulos ES -->
+  </head>
+  <body>
+    <!-- Pantalla de carga: los modelos se descargan antes de empezar -->
+    <div id="inicio" class="inicio">
+      <div class="inicio-caja">
+        <h1>La casa escucha por ti</h1>
+        <p>Avisa con luz y por Telegram de los sonidos de casa: alarma de incendio, telefonillo, horno, microondas, lavadora, televisión, voces y ducha.</p>
+        <ul id="cargas" class="cargas"></ul>
+        <button id="btnEmpezar" type="button" disabled>Empezar</button>
+        <p class="nota">Necesita la cámara y el micrófono. Nada de lo que ven u oyen sale del ordenador: a Telegram solo llega el texto del aviso.</p>
+      </div>
+    </div>
+
+    <main class="app">
+      <!-- PANEL IZQUIERDO: los avisos. Su color es el de la prioridad del aviso más importante. -->
+      <aside id="panelAvisos" class="panel-avisos" data-prioridad="ninguna" aria-label="Avisos">
+        <header class="escucha">
+          <span class="escucha-icono" aria-hidden="true">👂</span>
+          <span id="oigo">Escuchando…</span>
+          <span class="nivel" aria-hidden="true"><span id="nivel"></span></span>
+        </header>
+
+        <p id="vacio" class="vacio">Todo tranquilo. No hay avisos.</p>
+        <!-- Cada aviso nuevo se anuncia también a los lectores de pantalla -->
+        <ol id="listaAvisos" class="lista-avisos" aria-live="assertive"></ol>
+
+        <p id="toast" class="toast" role="status"></p>
+
+        <footer class="como-desactivar">
+          Para desactivar un aviso: pulsa <b>Desactivar</b> o enseña la <b>palma</b> a la cámara 1 segundo. Si el aviso es un error, pulsa <b>No era eso</b>.
+        </footer>
+      </aside>
+
+      <!-- PANEL DERECHO: la cámara y lo que perciben los sensores -->
+      <section class="panel-camara" aria-label="Cámara y sensores">
+        <div class="vista">
+          <video id="webcam" autoplay muted playsinline></video>
+          <canvas id="overlay"></canvas>
+        </div>
+
+        <ul class="sensores">
+          <li><span class="sensor-nombre">Persona</span> <span id="sPersona">–</span></li>
+          <li>
+            <span class="sensor-nombre">Palma</span> <span id="sPalma">–</span>
+            <span class="barra" aria-hidden="true"><span id="barraPalma"></span></span>
+          </li>
+          <li><span class="sensor-nombre">Telegram</span> <span id="sTelegram">–</span></li>
+          <li><span class="sensor-nombre">Modelos</span> <span id="sModelos">–</span></li>
+        </ul>
+
+        <div class="botones">
+          <button id="btnAjustes" type="button">Ajustes</button>
+          <button id="btnPantalla" type="button">Pantalla completa</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Ajustes: Telegram y registro -->
+    <dialog id="ajustes" class="ajustes">
+      <form method="dialog">
+        <h2>Telegram</h2>
+        <ol class="pasos">
+          <li>En Telegram, habla con <b>@BotFather</b>, envía <code>/newbot</code> y copia el token.</li>
+          <li>Pega el token aquí y guarda.</li>
+          <li>Escribe cualquier cosa a tu bot y pulsa «Buscar mi chat». El bot te contestará «Conectado».</li>
+        </ol>
+        <label>Token del bot <input id="tgToken" type="password" autocomplete="off" spellcheck="false" /></label>
+        <label>Chat <input id="tgChat" type="text" autocomplete="off" spellcheck="false" /></label>
+        <p class="nota">Se guardan solo en este navegador. No los subáis al repositorio.</p>
+        <div class="fila">
+          <button id="btnGuardar" type="button">Guardar</button>
+          <button id="btnChat" type="button">Buscar mi chat</button>
+          <button id="btnPrueba" type="button">Enviar prueba</button>
+        </div>
+        <p id="tgEstado" class="nota" role="status"></p>
+
+        <h2>Registro</h2>
+        <p class="nota">Cada sonido, aviso, mensaje y desactivación queda apuntado. Sirve para medir aciertos y falsos avisos.</p>
+        <div class="fila">
+          <button id="btnCsv" type="button">Descargar CSV</button>
+          <button value="cerrar">Cerrar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="index.js"></script>
+  </body>
+</html>
