@@ -15,6 +15,8 @@
 //            comparándolo con ellas en lugar de con las frases (mucho más preciso).
 // confirmar: filtro «k de n» por ventanas de audio (una cada 1,5 s).
 // continuo:  sonido que dura (tele, voces, ducha): si deja de oírse, el aviso se cierra solo.
+// variable:  sonido que cambia cada vez (tele, voces): se reconoce por las frases Y por las grabaciones,
+//            y cuenta la que dé más; dos grabaciones de la tele apenas se parecen entre sí.
 // critico:   nunca se descarta aunque el sonido se parezca a una grabación de otro aparato.
 export const SONIDOS = {
   humo: {
@@ -24,7 +26,7 @@ export const SONIDOS = {
     prioridad: "urgente",
     condicion: "siempre",
     etiquetas: ["a smoke alarm beeping loudly", "a fire alarm"],
-    muestras: [],
+    muestras: ["audios/alarma-1.wav", "audios/alarma-2.wav"],
     umbral: 0.35, // más bajo que el resto: una alarma sintética de 3 kHz da ≈ 0,4
     // Una alarma de humo no para de sonar; un pitido de electrodoméstico dura 1 o 2 ventanas.
     // Pedir 3 de 4 ventanas (≈ 5 s) evita que cualquier pitido dispare la alarma.
@@ -39,7 +41,7 @@ export const SONIDOS = {
     prioridad: "alta",
     condicion: "siempre",
     etiquetas: ["an intercom buzzer", "a doorbell ringing"],
-    muestras: [],
+    muestras: ["audios/telefonillo-1.wav", "audios/telefonillo-2.wav"],
     umbral: 0.45,
     confirmar: { k: 1, n: 1 }, // suena una vez y hay que avisar ya
     esperaMs: 20000,
@@ -51,7 +53,7 @@ export const SONIDOS = {
     prioridad: "alta",
     condicion: "siempre",
     etiquetas: ["an oven timer beeping"],
-    muestras: [],
+    muestras: ["audios/horno-1.wav", "audios/horno-2.wav"],
     umbral: 0.45,
     confirmar: { k: 2, n: 3 },
     esperaMs: 60000,
@@ -63,9 +65,10 @@ export const SONIDOS = {
     prioridad: "informativa",
     condicion: "siempre",
     etiquetas: ["a microwave oven beeping"],
-    muestras: [],
+    muestras: ["audios/microondas-1.wav", "audios/microondas-2.wav"],
     umbral: 0.45,
-    confirmar: { k: 1, n: 2 },
+    // 2 de 3: el principio del pitido del horno se parece al del microondas en una ventana suelta
+    confirmar: { k: 2, n: 3 },
     esperaMs: 60000,
   },
   lavadora: {
@@ -75,7 +78,7 @@ export const SONIDOS = {
     prioridad: "informativa",
     condicion: "siempre",
     etiquetas: ["a washing machine playing a melody when it finishes"],
-    muestras: [],
+    muestras: ["audios/lavadora-1.wav", "audios/lavadora-2.wav"],
     umbral: 0.45,
     confirmar: { k: 2, n: 3 },
     esperaMs: 120000,
@@ -87,7 +90,8 @@ export const SONIDOS = {
     prioridad: "informativa",
     condicion: "sinPersona",
     etiquetas: ["a television playing"],
-    muestras: [],
+    muestras: ["audios/television-1.wav", "audios/television-2.wav"],
+    variable: true,
     umbral: 0.35,
     confirmar: { k: 8, n: 10 }, // ≈ 15 s sonando
     esperaMs: 30 * 60000,
@@ -101,7 +105,8 @@ export const SONIDOS = {
     prioridad: "informativa",
     condicion: "sinPersona",
     etiquetas: ["people talking"],
-    muestras: [],
+    muestras: ["audios/voces-1.wav", "audios/voces-2.wav"],
+    variable: true,
     umbral: 0.35,
     confirmar: { k: 8, n: 10 },
     esperaMs: 10 * 60000,
@@ -115,7 +120,7 @@ export const SONIDOS = {
     prioridad: "alta",
     condicion: "conPersona",
     etiquetas: ["a shower running", "water splashing in a shower"],
-    muestras: [],
+    muestras: ["audios/ducha-1.wav", "audios/ducha-2.wav"],
     umbral: 0.4,
     confirmar: { k: 6, n: 8 }, // ≈ 12 s de agua
     esperaMs: 10 * 60000,
@@ -160,8 +165,9 @@ export const CONFIG = {
   },
   muestras: {
     // Parecido (coseno) mínimo con una grabación propia para reconocer el sonido.
-    // Medido con ESC-50: mismo sonido ≈ 0,79 de media; sonidos distintos ≈ 0,16 (p95 0,40).
-    umbral: 0.7,
+    // Medido con vuestras grabaciones: el mismo aparato se parece 0,77–1,00 entre grabaciones;
+    // aparatos distintos, como mucho 0,79 (y 0,72 la tele con el telefonillo).
+    umbral: 0.75,
     margen: 0.05, // el mejor tiene que ganar al segundo por al menos esto
   },
   continuoSilencioMs: 45000, // un aviso de sonido continuo se cierra si lleva 45 s sin oírse
@@ -270,6 +276,7 @@ export function puntuar(audio, textos, prototipos = {}) {
     .filter(([, embs]) => embs.length > 0)
     .map(([id, embs]) => ({ id, sim: Math.max(...embs.map((e) => coseno(audio, e))) }))
     .sort((a, b) => b.sim - a.sim);
+  const porTexto = Object.fromEntries(Object.entries(porSonido).map(([id, p]) => [id, p.score]));
   if (parecidos.length > 0) {
     const [primero, segundo] = parecidos;
     const reconocido =
@@ -279,9 +286,15 @@ export function puntuar(audio, textos, prototipos = {}) {
     }
     // Si la ventana se parece claramente a una grabación, se explica por ella: los sonidos que solo
     // tienen frases no cuentan en esta ventana (salvo los críticos, como la alarma de incendio).
+    // Sonidos variables (tele, voces): si las frases encajan mejor que las grabaciones, cuentan las frases
+    for (const { id } of parecidos) {
+      if (SONIDOS[id].variable && porTexto[id] / SONIDOS[id].umbral > porSonido[id].score / CONFIG.muestras.umbral) {
+        porSonido[id] = { score: porTexto[id], fuente: "texto", parecido: porSonido[id].parecido };
+      }
+    }
     if (reconocido) {
       for (const id of Object.keys(SONIDOS)) {
-        if (porSonido[id].fuente === "texto" && !SONIDOS[id].critico) porSonido[id].score = 0;
+        if (id !== primero.id && porSonido[id].fuente === "texto" && !SONIDOS[id].critico) porSonido[id].score = 0;
       }
       mejor.muestra = { id: primero.id, parecido: primero.sim };
     }
