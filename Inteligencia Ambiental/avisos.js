@@ -18,6 +18,8 @@
 // variable:  sonido que cambia cada vez (tele, voces): se reconoce por las frases Y por las grabaciones,
 //            y cuenta la que dé más; dos grabaciones de la tele apenas se parecen entre sí.
 // critico:   nunca se descarta aunque el sonido se parezca a una grabación de otro aparato.
+// esperaMs:  tras un aviso, tiempo en que no se repite el mismo sonido. Si la persona desactiva el aviso
+//            de un sonido puntual (no continuo), la espera se acorta a CONFIG.rearmeMs: puede volver a sonar.
 export const SONIDOS = {
   humo: {
     palabra: "Alarma de incendio",
@@ -171,6 +173,9 @@ export const CONFIG = {
     margen: 0.05, // el mejor tiene que ganar al segundo por al menos esto
   },
   continuoSilencioMs: 45000, // un aviso de sonido continuo se cierra si lleva 45 s sin oírse
+  // Tras desactivar un sonido puntual (microondas, telefonillo…), puede volver a avisar a los 5 s.
+  // Esos 5 s evitan que el final del pitido que acaba de sonar dé un segundo aviso.
+  rearmeMs: 5000,
 
   // Telegram
   telegram: {
@@ -425,7 +430,7 @@ const cumpleCondicion = (sonido, presente) =>
 export class Avisador {
   constructor() {
     this.activos = [];
-    this.ultimoAviso = {}; // id del sonido → cuándo se avisó por última vez
+    this.bloqueadoHasta = {}; // id del sonido → hasta cuándo no puede volver a avisar
   }
 
   // Un sonido confirmado por el Oido
@@ -433,9 +438,9 @@ export class Avisador {
     const sonido = SONIDOS[id];
     if (!cumpleCondicion(sonido, presente)) return null;
     const ocupado = this.activos.some((a) => a.sonido === id || (sonido.grupo && SONIDOS[a.sonido].grupo === sonido.grupo));
-    const reciente = ahora - (this.ultimoAviso[id] ?? -Infinity) < sonido.esperaMs;
+    const reciente = ahora < (this.bloqueadoHasta[id] ?? 0);
     if (ocupado || reciente) return null;
-    this.ultimoAviso[id] = ahora;
+    this.bloqueadoHasta[id] = ahora + sonido.esperaMs;
     const aviso = {
       id: siguienteId++,
       sonido: id,
@@ -493,10 +498,14 @@ export class Avisador {
     return acciones;
   }
 
-  // Desactivar un aviso (botón o palma) o cerrarlo el propio sistema
-  cerrar(idAviso) {
+  // Desactivar un aviso (botón o palma) o cerrarlo el propio sistema.
+  // porPersona: lo ha desactivado la persona. Si el sonido es puntual, puede volver a avisar en 5 s.
+  cerrar(idAviso, porPersona = false, ahora = Date.now()) {
     const aviso = this.activos.find((a) => a.id === idAviso) ?? null;
     this.activos = this.activos.filter((a) => a.id !== idAviso);
+    if (aviso && porPersona && !SONIDOS[aviso.sonido].continuo) {
+      this.bloqueadoHasta[aviso.sonido] = ahora + CONFIG.rearmeMs;
+    }
     return aviso;
   }
 

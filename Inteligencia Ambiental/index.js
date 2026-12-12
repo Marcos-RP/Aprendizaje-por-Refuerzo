@@ -197,7 +197,7 @@ function nuevoAviso(confirmado) {
 // falso: la persona dice «No era eso» (el sistema se ha equivocado). Se cierra igual, pero queda
 // apuntado como falso aviso en el registro para contar los falsos positivos.
 function desactivar(aviso, via, falso = false) {
-  if (!aviso || !avisador.cerrar(aviso.id)) return;
+  if (!aviso || !avisador.cerrar(aviso.id, true)) return; // true: lo desactiva la persona
   const tras = `${Math.round((Date.now() - aviso.creadoEn) / 1000)} s después`;
   const con = via === "botón" ? "el botón" : "la palma";
   if (falso) {
