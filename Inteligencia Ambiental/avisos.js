@@ -14,9 +14,9 @@
 // muestras:  grabaciones propias en la carpeta audios/. Si un sonido tiene muestras, se reconoce
 //            comparándolo con ellas en lugar de con las frases (mucho más preciso).
 // confirmar: filtro «k de n» por ventanas de audio (una cada 1,5 s).
-// continuo:  sonido que dura (tele, voces, ducha): si deja de oírse, el aviso se cierra solo.
-// variable:  sonido que cambia cada vez (tele, voces): se reconoce por las frases Y por las grabaciones,
-//            y cuenta la que dé más; dos grabaciones de la tele apenas se parecen entre sí.
+// continuo:  sonido que dura (ducha): si deja de oírse, el aviso se cierra solo.
+// variable:  sonido que cambia cada vez: se reconoce por las frases Y por las grabaciones,
+//            y cuenta la que dé más.
 // critico:   nunca se descarta aunque el sonido se parezca a una grabación de otro aparato.
 // esperaMs:  tras un aviso, tiempo en que no se repite el mismo sonido. Si la persona desactiva el aviso
 //            de un sonido puntual (no continuo), la espera se acorta a CONFIG.rearmeMs: puede volver a sonar.
@@ -85,36 +85,6 @@ export const SONIDOS = {
     confirmar: { k: 2, n: 3 },
     esperaMs: 120000,
   },
-  tele: {
-    palabra: "Televisión",
-    texto: "La tele está encendida y no estás",
-    icono: "📺",
-    prioridad: "informativa",
-    condicion: "sinPersona",
-    etiquetas: ["a television playing"],
-    muestras: ["audios/television-1.wav", "audios/television-2.wav"],
-    variable: true,
-    umbral: 0.35,
-    confirmar: { k: 8, n: 10 }, // ≈ 15 s sonando
-    esperaMs: 30 * 60000,
-    continuo: true,
-    grupo: "voces", // tele y voces se confunden: no se avisa de las dos a la vez
-  },
-  voces: {
-    palabra: "Voces",
-    texto: "Se oye hablar a alguien y no estás",
-    icono: "🗣️",
-    prioridad: "informativa",
-    condicion: "sinPersona",
-    etiquetas: ["people talking"],
-    muestras: ["audios/voces-1.wav", "audios/voces-2.wav"],
-    variable: true,
-    umbral: 0.35,
-    confirmar: { k: 8, n: 10 },
-    esperaMs: 10 * 60000,
-    continuo: true,
-    grupo: "voces",
-  },
   ducha: {
     palabra: "Ducha",
     texto: "La ducha está abierta y estás aquí",
@@ -168,7 +138,7 @@ export const CONFIG = {
   muestras: {
     // Parecido (coseno) mínimo con una grabación propia para reconocer el sonido.
     // Medido con vuestras grabaciones: el mismo aparato se parece 0,77–1,00 entre grabaciones;
-    // aparatos distintos, como mucho 0,79 (y 0,72 la tele con el telefonillo).
+    // aparatos distintos, como mucho 0,79.
     umbral: 0.75,
     margen: 0.05, // el mejor tiene que ganar al segundo por al menos esto
   },
@@ -291,7 +261,7 @@ export function puntuar(audio, textos, prototipos = {}) {
     }
     // Si la ventana se parece claramente a una grabación, se explica por ella: los sonidos que solo
     // tienen frases no cuentan en esta ventana (salvo los críticos, como la alarma de incendio).
-    // Sonidos variables (tele, voces): si las frases encajan mejor que las grabaciones, cuentan las frases
+    // Sonidos variables: si las frases encajan mejor que las grabaciones, cuentan las frases
     for (const { id } of parecidos) {
       if (SONIDOS[id].variable && porTexto[id] / SONIDOS[id].umbral > porSonido[id].score / CONFIG.muestras.umbral) {
         porSonido[id] = { score: porTexto[id], fuente: "texto", parecido: porSonido[id].parecido };
