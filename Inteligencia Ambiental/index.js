@@ -230,6 +230,11 @@ function pintarAvisos() {
   const avisos = avisador.ordenados();
   panelAvisos.dataset.prioridad = avisos[0]?.prioridad ?? "ninguna";
   $("#vacio").hidden = avisos.length > 0;
+  // Estado general de la cabecera: «Escuchando» o cuántos avisos hay y de qué prioridad
+  const estado = $("#estadoGeneral");
+  estado.dataset.prioridad = panelAvisos.dataset.prioridad;
+  setText("estadoGeneral", avisos.length === 0 ? "Escuchando" :
+    `${avisos.length} aviso${avisos.length > 1 ? "s" : ""} · ${PRIORIDADES[avisos[0].prioridad].nombre}`);
   // Se reconstruye solo si cambian los avisos; los tiempos se actualizan aparte
   const clave = avisos.map((a) => a.id).join(",");
   if (listaAvisos.dataset.clave !== clave) {
@@ -273,8 +278,9 @@ function pintarAvisos() {
   }
 }
 
-// Cada segundo: Telegram, avisos que se cierran solos y tiempos del panel
+// Cada segundo: Telegram, avisos que se cierran solos, tiempos del panel y la hora
 setInterval(() => {
+  setText("reloj", new Date().toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" }));
   ejecutar(avisador.tick(Date.now(), presencia.presente));
   pintarAvisos();
   if (Date.now() > toastHasta) setText("toast", "");
@@ -486,6 +492,9 @@ async function pasoVision() {
       pintarAvisos();
     }
     setText("sPersona", presencia.presente ? `sí, te veo (${pct(Math.max(...personas.map((p) => p.score), 0))})` : "no veo a nadie");
+    // Etiqueta sobre la cámara
+    $("#badgePersona").dataset.estado = presencia.presente ? "si" : "no";
+    setText("badgePersona", presencia.presente ? "Persona en la habitación" : "No hay nadie");
   }
 
   // La mano solo se busca si hay algo que desactivar y alguien delante (ahorra cálculo y evita Midas)
@@ -494,12 +503,15 @@ async function pasoVision() {
     manos = resultado.landmarks;
     const { progreso, confirmada } = palma.actualizar(resultado.worldLandmarks, ahora);
     $("#barraPalma").style.width = `${progreso * 100}%`;
+    $("#barraPalmaGrande").style.width = `${progreso * 100}%`;
+    $("#palmaGrande").hidden = progreso === 0 || confirmada;
     setText("sPalma", confirmada ? "¡desactivado!" : progreso > 0 ? `mantén la palma… ${pct(progreso)}` : manos.length ? "mano vista" : "enseña la palma para desactivar");
     if (confirmada) desactivar(avisador.principal(), "palma");
   } else {
     manos = [];
     palma.actualizar([], ahora);
     $("#barraPalma").style.width = "0%";
+    $("#palmaGrande").hidden = true;
     setText("sPalma", avisador.activos.length ? "acércate a la cámara" : "en espera");
   }
 

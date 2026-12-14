@@ -15,57 +15,100 @@
     <!-- Pantalla de carga: los modelos se descargan antes de empezar -->
     <div id="inicio" class="inicio">
       <div class="inicio-caja">
+        <div class="marca-grande" aria-hidden="true">👂</div>
         <h1>La casa escucha por ti</h1>
-        <p>Avisa con luz y por Telegram de los sonidos de casa: alarma de incendio, telefonillo, horno, microondas, lavadora, televisión, voces y ducha.</p>
+        <p class="inicio-lema">Avisa con luz y por Telegram de los sonidos de casa: alarma de incendio, telefonillo, horno, microondas, lavadora y ducha.</p>
         <ul id="cargas" class="cargas"></ul>
         <button id="btnEmpezar" type="button" disabled>Empezar</button>
         <p class="nota">Necesita la cámara y el micrófono. Nada de lo que ven u oyen sale del ordenador: a Telegram solo llega el texto del aviso.</p>
       </div>
     </div>
 
-    <main class="app">
-      <!-- PANEL IZQUIERDO: los avisos. Su color es el de la prioridad del aviso más importante. -->
-      <aside id="panelAvisos" class="panel-avisos" data-prioridad="ninguna" aria-label="Avisos">
-        <header class="escucha">
-          <span class="escucha-icono" aria-hidden="true">👂</span>
-          <span id="oigo">Escuchando…</span>
-          <span class="nivel" aria-hidden="true"><span id="nivel"></span></span>
-        </header>
-
-        <p id="vacio" class="vacio">Todo tranquilo. No hay avisos.</p>
-        <!-- Cada aviso nuevo se anuncia también a los lectores de pantalla -->
-        <ol id="listaAvisos" class="lista-avisos" aria-live="assertive"></ol>
-
-        <p id="toast" class="toast" role="status"></p>
-
-        <footer class="como-desactivar">
-          Para desactivar un aviso: pulsa <b>Desactivar</b> o enseña la <b>palma</b> a la cámara 1 segundo. Si el aviso es un error, pulsa <b>No era eso</b>.
-        </footer>
-      </aside>
-
-      <!-- PANEL DERECHO: la cámara y lo que perciben los sensores -->
-      <section class="panel-camara" aria-label="Cámara y sensores">
-        <div class="vista">
-          <video id="webcam" autoplay muted playsinline></video>
-          <canvas id="overlay"></canvas>
+    <div class="marco">
+      <!-- CABECERA: nombre, estado general y hora -->
+      <header class="cabecera">
+        <div class="marca">
+          <span class="marca-icono" aria-hidden="true">👂</span>
+          <div>
+            <strong>La casa escucha por ti</strong>
+            <span>Grupo 1 · Persona sorda que vive sola</span>
+          </div>
         </div>
+        <span id="estadoGeneral" class="estado-general" data-prioridad="ninguna">Escuchando</span>
+        <time id="reloj" class="reloj">--:--</time>
+      </header>
 
-        <ul class="sensores">
-          <li><span class="sensor-nombre">Persona</span> <span id="sPersona">–</span></li>
-          <li>
-            <span class="sensor-nombre">Palma</span> <span id="sPalma">–</span>
-            <span class="barra" aria-hidden="true"><span id="barraPalma"></span></span>
-          </li>
-          <li><span class="sensor-nombre">Telegram</span> <span id="sTelegram">–</span></li>
-          <li><span class="sensor-nombre">Modelos</span> <span id="sModelos">–</span></li>
-        </ul>
+      <main class="app">
+        <!-- PANEL IZQUIERDO: los avisos. Su color es el de la prioridad del aviso más importante. -->
+        <aside id="panelAvisos" class="panel-avisos" data-prioridad="ninguna" aria-label="Avisos">
+          <div class="escucha">
+            <span class="escucha-icono" aria-hidden="true">🎙️</span>
+            <span id="oigo">Escuchando…</span>
+            <span class="nivel" aria-hidden="true"><span id="nivel"></span></span>
+          </div>
 
-        <div class="botones">
-          <button id="btnAjustes" type="button">Ajustes</button>
-          <button id="btnPantalla" type="button">Pantalla completa</button>
-        </div>
-      </section>
-    </main>
+          <div id="vacio" class="vacio">
+            <span class="vacio-icono" aria-hidden="true">🏠</span>
+            <strong>Todo tranquilo</strong>
+            <span>No hay avisos</span>
+          </div>
+          <!-- Cada aviso nuevo se anuncia también a los lectores de pantalla -->
+          <ol id="listaAvisos" class="lista-avisos" aria-live="assertive"></ol>
+
+          <p id="toast" class="toast" role="status"></p>
+
+          <footer class="como-desactivar">
+            <span class="leyenda"><i class="punto urgente"></i>Urgente</span>
+            <span class="leyenda"><i class="punto alta"></i>Alta</span>
+            <span class="leyenda"><i class="punto informativa"></i>Informativa</span>
+            <span class="como">Para desactivar: botón <b>Desactivar</b> o la <b>palma</b> 1 s ante la cámara</span>
+          </footer>
+        </aside>
+
+        <!-- PANEL DERECHO: la cámara y lo que perciben los sensores -->
+        <section class="panel-camara" aria-label="Cámara y sensores">
+          <div class="vista">
+            <video id="webcam" autoplay muted playsinline></video>
+            <canvas id="overlay"></canvas>
+            <span id="badgePersona" class="badge" data-estado="no">Cámara apagada</span>
+            <!-- Mientras se mantiene la palma: barra grande sobre la imagen (retroalimentación antes de actuar) -->
+            <div id="palmaGrande" class="palma-grande" hidden>
+              <span>✋ Mantén la palma para desactivar</span>
+              <i><b id="barraPalmaGrande"></b></i>
+            </div>
+          </div>
+
+          <ul class="sensores">
+            <li>
+              <span class="sensor-icono" aria-hidden="true">🧍</span>
+              <span class="sensor-nombre">Persona</span>
+              <span id="sPersona" class="sensor-valor">–</span>
+            </li>
+            <li>
+              <span class="sensor-icono" aria-hidden="true">✋</span>
+              <span class="sensor-nombre">Palma</span>
+              <span id="sPalma" class="sensor-valor">–</span>
+              <span class="barra" aria-hidden="true"><span id="barraPalma"></span></span>
+            </li>
+            <li>
+              <span class="sensor-icono" aria-hidden="true">✈️</span>
+              <span class="sensor-nombre">Telegram</span>
+              <span id="sTelegram" class="sensor-valor">–</span>
+            </li>
+            <li>
+              <span class="sensor-icono" aria-hidden="true">🧠</span>
+              <span class="sensor-nombre">Modelos</span>
+              <span id="sModelos" class="sensor-valor">–</span>
+            </li>
+          </ul>
+
+          <div class="botones">
+            <button id="btnAjustes" type="button">Ajustes</button>
+            <button id="btnPantalla" type="button">Pantalla completa</button>
+          </div>
+        </section>
+      </main>
+    </div>
 
     <!-- Ajustes: Telegram y registro -->
     <dialog id="ajustes" class="ajustes">
